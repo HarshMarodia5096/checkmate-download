@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Download Checkmate (test version)</title>
+<meta name="description" content="Download Checkmate for Mac or Windows, and how to install it.">
+<style>
+  :root {
+    --bg: #ffffff; --raised: #faf8fa; --line: #e4dee3; --ink: #18171a; --soft: #675d65;
+    --plum: #533f4d; --on-plum: #ffffff; --tint: #ece4ea; --stuck: #a3371f; --warn: #fdf1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --raised: #1e1d21; --line: #322f35; --ink: #f3f0f3; --soft: #aea4ac;
+      --plum: #dcc4d3; --on-plum: #241b21; --tint: #2f272d; --stuck: #f0917a; --warn: #35211b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 24px 40px; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 8px; }
+  h2 { font-size: 20px; margin: 44px 0 12px; }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p, ol, ul { margin: 0 0 12px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--soft); }
+  b { font-weight: 600; }
+  a { color: inherit; }
+  .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--plum); color: var(--on-plum); display: grid; place-items: center; }
+  .tag { display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; background: var(--tint); color: var(--soft); font-size: 13px; font-weight: 500; vertical-align: middle; }
+  .lead { font-size: 19px; color: var(--soft); margin-bottom: 32px; }
+  .get { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
+  .button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 12px; background: var(--plum); color: var(--on-plum); font-size: 18px; font-weight: 600; text-decoration: none; }
+  .button:hover { filter: brightness(1.12); }
+  .button:focus-visible, .other:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .size { font-weight: 400; opacity: 0.8; font-size: 15px; }
+  .need { margin: 10px 0 0; color: var(--soft); font-size: 14px; text-align: center; }
+  .rule { height: 1px; background: var(--line); margin: 20px 0 16px; }
+  .other { display: block; text-align: center; font-size: 15px; font-weight: 500; }
+  .other span { color: var(--soft); font-weight: 400; }
+  .notice { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: var(--warn); color: var(--stuck); font-weight: 500; }
+  .notice[hidden] { display: none; }
+  details { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; }
+  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
+  details > div { padding: 0 16px 6px; }
+  .note { color: var(--soft); font-size: 14px; }
+  .problem { margin: 16px 0; }
+  .problem p { margin: 4px 0; }
+  .address { display: flex; gap: 8px; align-items: stretch; margin: 8px 0 4px; }
+  code { font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .address code { flex: 1; min-width: 0; padding: 9px 10px; border-radius: 8px; background: var(--tint); overflow-wrap: anywhere; user-select: all; }
+  button { font: inherit; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  button[hidden] { display: none; }
+  footer { margin-top: 48px; color: var(--soft); font-size: 13px; }
+  @media (max-width: 480px) { main { padding-top: 32px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1>Checkmate <span class="tag">Test version</span></h1>
+    <p class="lead">Talk about your work. Checkmate writes it down, in English, and sends your daily report.</p>
+  </header>
+
+  <section class="get" aria-label="Download">
+    <p id="phone" class="notice" hidden>Checkmate works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
+    <a id="get" class="button" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate.dmg">Download for Mac <span class="size">124 MB</span></a>
+    <p id="get-need" class="need">Mac with an Apple chip (M1 or newer) and macOS 14 or newer</p>
+    <div class="rule"></div>
+    <a id="other" class="other" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate-Setup.exe">Download for Windows <span>58 MB</span></a>
+    <p id="other-need" class="need">Windows 10 or 11 (64-bit) with at least 8 GB of memory</p>
+  </section>
+
+  <h2>Before you start</h2>
+  <ul>
+    <li>Be on the <b>office Wi-Fi</b>. Checkmate only works there.</li>
+    <li>Have your <b>work email</b> and <b>starting password</b> ready. Your admin gives them to you.</li>
+  </ul>
+
+  <h2>How to install</h2>
+  <details id="mac-steps" open>
+    <summary>On a Mac</summary>
+    <div><ol>
+      <li>Open <b>Checkmate.dmg</b> and drag Checkmate onto the Applications folder.</li>
+      <li>Open Checkmate from Applications. The Mac says <i>“Checkmate” Not Opened</i>. This is normal: click <b>Done</b>, not Move to Bin.</li>
+      <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to Checkmate, and enter your Mac password. You only do this once.</li>
+    </ol></div>
+  </details>
+  <details id="win-steps" open>
+    <summary>On a Windows PC</summary>
+    <div><ol>
+      <li>If your browser says <i>Checkmate-Setup.exe isn't commonly downloaded</i>, keep it. In Edge: click <b>⋯</b> › <b>Keep</b> › <b>Show more</b> › <b>Keep anyway</b>. In Chrome: click <b>Keep</b>.</li>
+      <li>Double-click <b>Checkmate-Setup.exe</b>.</li>
+      <li>If Windows says <i>Windows protected your PC</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Follow the installer, then open Checkmate.</li>
+    </ol></div>
+  </details>
+
+  <h3>Then, on both</h3>
+  <ol>
+    <li>Sign in with your work email and starting password.</li>
+    <li>Choose your own password, at least 10 characters.</li>
+    <li>Read <b>What Checkmate hears and keeps</b>, then click <b>I agree</b>.</li>
+    <li>Allow the microphone, and read the five short sentences so Checkmate learns your voice.</li>
+    <li>Choose when your report is sent, then click <b>Start using Checkmate</b>.</li>
+  </ol>
+  <p class="note">The first start downloads the speech models, once: about 1.2 GB on a Mac, about 2 GB on Windows. Stay on the Wi-Fi until it finishes.</p>
+
+  <h2>If something goes wrong</h2>
+  <div class="problem">
+    <p><b>“Checkmate can't reach the server right now”</b></p>
+    <p>Check that you are on the office Wi-Fi. Then, on the sign-in page, open <b>Company server</b> (click it if it is closed), delete what is in the Address box, paste this whole address, including everything after the #, and click <b>Connect</b>.</p>
+    <div class="address"><code id="backup">https://192.168.7.239:8788/#iwny4fj22wgo32rkqh3z42neovunvtgv</code><button id="copy" type="button" hidden>Copy</button></div>
+  </div>
+  <div class="problem">
+    <p><b>Forgot your password</b></p>
+    <p>On the sign-in page, click <b>Forgot password?</b>, or ask your admin for a new one.</p>
+  </div>
+  <div class="problem">
+    <p><b>No notes appear when you talk</b></p>
+    <p>Allow the microphone for Checkmate. Mac: System Settings › Privacy &amp; Security › Microphone. Windows: Settings › Privacy &amp; security › Microphone.</p>
+  </div>
+  <p>Still stuck? Ask your admin.</p>
+
+  <footer>Test version · updated 22 December 2026</footer>
+</main>
+<script>
+  (function () {
+    var nav = navigator, hints = nav.userAgentData || {};
+    var ua = nav.userAgent || "", platform = hints.platform || nav.platform || "";
+    var tablet = /mac/i.test(platform) && nav.maxTouchPoints > 1; // an iPad says it is a Mac
+    var phone = hints.mobile === true || tablet || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    var windows = !phone && /win/i.test(platform + " " + ua);
+    var $ = function (id) { return document.getElementById(id); };
+
+    if (phone) $("phone").hidden = false;
+    if (windows) {
+      var get = $("get"), other = $("other"), href = get.getAttribute("href");
+      get.setAttribute("href", other.getAttribute("href"));
+      other.setAttribute("href", href);
+      var label = get.innerHTML;
+      get.innerHTML = other.innerHTML.replace("<span>", '<span class="size">');
+      other.innerHTML = label.replace(' class="size"', "");
+      var need = $("get-need").textContent;
+      $("get-need").textContent = $("other-need").textContent;
+      $("other-need").textContent = need;
+    }
+    if (!phone) $(windows ? "mac-steps" : "win-steps").open = false;
+
+    var copy = $("copy");
+    copy.hidden = false;
+    copy.addEventListener("click", function () {
+      var text = $("backup").textContent.trim();
+      var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 2000); };
+      if (nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(text).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents($("backup")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    });
+  })();
+</script>
+</body>
+</html>
