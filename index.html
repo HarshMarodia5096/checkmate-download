@@ -54,6 +54,10 @@
   .address { display: flex; gap: 8px; align-items: stretch; margin: 8px 0 4px; }
   code { font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   .address code { flex: 1; min-width: 0; padding: 9px 10px; border-radius: 8px; background: var(--tint); overflow-wrap: anywhere; user-select: all; }
+  .commands { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; }
+  .commands pre { flex: 1; min-width: 0; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--tint); overflow-x: auto; }
+  .commands button { min-height: 36px; }
+  details h3 { margin-top: 8px; }
   button { font: inherit; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
   button[hidden] { display: none; }
   footer { margin-top: 48px; color: var(--soft); font-size: 13px; }
@@ -130,6 +134,38 @@
   </div>
   <p>Still stuck? Ask your admin.</p>
 
+  <h2>Uninstall Checkmate</h2>
+  <details id="uninstall">
+    <summary>How to remove Checkmate from your computer</summary>
+    <div>
+      <h3>On a Mac</h3>
+      <ol>
+        <li>Open <b>System Settings › Notifications › Checkmate</b> and turn off <b>Allow notifications</b>, so no alarm rings later.</li>
+        <li>Click the Checkmate icon in the menu bar and choose <b>Quit Checkmate</b>.</li>
+        <li>Open <b>Terminal</b> (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
+      </ol>
+      <div class="commands"><pre id="mac-uninstall"><code>rm -rf /Applications/Checkmate.app \
+  ~/Library/"Application Support"/Checkmate \
+  ~/Library/"Application Support"/app.checkmate.desktop \
+  ~/Library/Caches/app.checkmate.desktop \
+  ~/Library/WebKit/app.checkmate.desktop
+launchctl unload ~/Library/LaunchAgents/Checkmate.plist 2&gt;/dev/null
+rm -f ~/Library/LaunchAgents/Checkmate.plist
+security delete-generic-password -s Checkmate -a data-key
+security delete-generic-password -s Checkmate -a refresh
+tccutil reset All app.checkmate.desktop</code></pre><button id="copy-uninstall" type="button" hidden>Copy</button></div>
+      <p class="note">This cannot be undone. It removes the app, the notes kept on this Mac, the speech models, the saved sign-in and the microphone permission. A line saying “could not be found” only means that item was already gone.</p>
+      <h3>On a Windows PC</h3>
+      <ol>
+        <li>Open <b>Settings › System › Notifications</b>, find Checkmate and turn it off.</li>
+        <li>Right-click the Checkmate icon at the right end of the taskbar and choose <b>Quit Checkmate</b>.</li>
+        <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to Checkmate, then <b>Uninstall</b>.</li>
+        <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
+      </ol>
+      <p>Then tell your admin, who turns off your account.</p>
+    </div>
+  </details>
+
   <footer>Test version · updated 22 December 2026</footer>
 </main>
 <script>
@@ -155,13 +191,14 @@
     }
     if (!phone) $(windows ? "mac-steps" : "win-steps").open = false;
 
-    var copy = $("copy");
-    copy.hidden = false;
-    copy.addEventListener("click", function () {
-      var text = $("backup").textContent.trim();
-      var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 2000); };
-      if (nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(text).then(done, function () {});
-      else { var r = document.createRange(); r.selectNodeContents($("backup")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    [["copy", "backup"], ["copy-uninstall", "mac-uninstall"]].forEach(function (pair) {
+      var button = $(pair[0]), from = $(pair[1]);
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var done = function () { button.textContent = "Copied"; setTimeout(function () { button.textContent = "Copy"; }, 2000); };
+        if (nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(from.textContent.trim()).then(done, function () {});
+        else { var r = document.createRange(); r.selectNodeContents(from); getSelection().removeAllRanges(); getSelection().addRange(r); }
+      });
     });
   })();
 </script>
