@@ -5,162 +5,412 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0e0a0e">
 <title>Download Checkmate (test version)</title>
 <meta name="description" content="Download Checkmate for Mac or Windows, and how to install it.">
 <style>
   :root {
-    --bg: #ffffff; --raised: #faf8fa; --line: #e4dee3; --ink: #18171a; --soft: #675d65;
-    --plum: #533f4d; --on-plum: #ffffff; --tint: #ece4ea; --stuck: #a3371f; --warn: #fdf1ec;
+    --bg: #ffffff; --raised: #faf8fa; --line: #e7e1e6; --ink: #18171a; --soft: #675d65;
+    --plum: #533f4d; --on-plum: #ffffff; --tint: #f1ebef; --stuck: #a3371f; --warn: #fdf1ec;
+    --stage: #0e0a0e; --pink: #f1d3e5; --coral: #f6a48c; --done: #6cc79d; --doing: #8bb5ee;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141416; --raised: #1e1d21; --line: #322f35; --ink: #f3f0f3; --soft: #aea4ac;
-      --plum: #dcc4d3; --on-plum: #241b21; --tint: #2f272d; --stuck: #f0917a; --warn: #35211b;
+      --bg: #121014; --raised: #1a171c; --line: #2d2830; --ink: #f3f0f3; --soft: #aea4ac;
+      --plum: #dcc4d3; --on-plum: #241b21; --tint: #241f26; --stuck: #f0917a; --warn: #35211b;
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 620px; margin: 0 auto; padding: 56px 24px 40px; }
-  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 8px; }
-  h2 { font-size: 20px; margin: 44px 0 12px; }
-  h3 { font-size: 16px; margin: 24px 0 8px; }
-  p, ol, ul { margin: 0 0 12px; }
-  ol, ul { padding-left: 22px; }
-  li { margin: 6px 0; }
-  li::marker { color: var(--soft); }
-  b { font-weight: 600; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--plum); color: var(--on-plum); display: grid; place-items: center; }
-  .tag { display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; background: var(--tint); color: var(--soft); font-size: 13px; font-weight: 500; vertical-align: middle; }
-  .lead { font-size: 19px; color: var(--soft); margin-bottom: 32px; }
-  .get { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
-  .button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 12px; background: var(--plum); color: var(--on-plum); font-size: 18px; font-weight: 600; text-decoration: none; }
-  .button:hover { filter: brightness(1.12); }
-  .button:focus-visible, .other:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
-  .size { font-weight: 400; opacity: 0.8; font-size: 15px; }
-  .need { margin: 10px 0 0; color: var(--soft); font-size: 14px; text-align: center; }
-  .rule { height: 1px; background: var(--line); margin: 20px 0 16px; }
-  .other { display: block; text-align: center; font-size: 15px; font-weight: 500; }
-  .other span { color: var(--soft); font-weight: 400; }
-  .notice { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: var(--warn); color: var(--stuck); font-weight: 500; }
+  b { font-weight: 600; }
+  p, ol, ul { margin: 0 0 12px; }
+  code, pre { font: 13px/1.5 var(--mono); }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* The dark stage at the top, the same in light and dark mode */
+  .hero { position: relative; overflow: hidden; color: #f6eef3; background:
+      radial-gradient(55% 65% at 72% 42%, rgba(150, 98, 134, 0.42), transparent 70%),
+      radial-gradient(35% 45% at 8% 100%, rgba(246, 164, 140, 0.16), transparent 70%),
+      linear-gradient(180deg, #120c11 0%, var(--stage) 100%); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; position: relative; z-index: 3; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; letter-spacing: 0.01em; text-decoration: none; }
+  .mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #241b21; background: linear-gradient(140deg, #fbe7f2, #e9b9d3); box-shadow: 0 6px 20px rgba(233, 185, 211, 0.25); }
+  .top nav { display: flex; gap: 4px; }
+  .top nav a { padding: 7px 12px; border-radius: 999px; color: #d9c6d2; font-size: 14px; font-weight: 500; text-decoration: none; }
+  .top nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding: 40px 0 64px; position: relative; z-index: 2; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 12px 5px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1); color: #e3cfdb; font-size: 13px; font-weight: 500; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--done); box-shadow: 0 0 0 4px rgba(108, 199, 157, 0.18); }
+  h1 { margin: 0 0 18px; font-size: clamp(38px, 4.3vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 750; }
+  .shine { background: linear-gradient(100deg, #fbe2f0 0%, #eab4d3 45%, var(--coral) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { max-width: 30em; margin-bottom: 28px; color: #cdb9c5; font-size: 18.5px; }
+
+  .get { max-width: 460px; padding: 22px; border-radius: 20px; background: #19121a; border: 1px solid #30242d; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7); }
+  .button { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 22px; border-radius: 14px;
+    background: linear-gradient(120deg, #fbe2f0 0%, #eeb6d4 55%, #f3a993 100%); color: #1c1218; font-size: 18px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 12px 34px -10px rgba(238, 160, 190, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .button::before { content: ""; width: 20px; height: 20px; background: currentColor; flex: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(238, 160, 190, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+  .size { font-weight: 500; opacity: 0.7; font-size: 15px; }
+  .need { margin: 10px 0 0; color: #a8939f; font-size: 13.5px; text-align: center; }
+  .rule { height: 1px; background: #30242d; margin: 18px 0 14px; }
+  .other { display: block; text-align: center; font-size: 15px; font-weight: 600; color: #f1dde9; }
+  .other span { color: #a8939f; font-weight: 400; }
+  .notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #3a2019; color: #f6b3a1; font-weight: 500; }
   .notice[hidden] { display: none; }
-  details { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; }
-  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
-  details > div { padding: 0 16px 6px; }
+  .doc { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 14px; border-radius: 14px; border: 1px dashed #3d2f39; color: #f1dde9; text-decoration: none; transition: border-color 0.18s, background 0.18s; }
+  .doc:hover { border-color: #6e5266; background: rgba(255, 255, 255, 0.03); }
+  .doc svg { flex: none; color: var(--coral); }
+  .doc b { display: block; font-size: 15px; }
+  .doc small { color: #a8939f; font-size: 13px; }
+
+  /* The 3D picture: a globe of dots that talks, with notes floating around it */
+  .scene { position: relative; height: 560px; perspective: 1100px; perspective-origin: 50% 40%; user-select: none; pointer-events: none; }
+  .floor { position: absolute; left: -30%; right: -30%; bottom: -170px; height: 420px; transform: rotateX(76deg); transform-origin: 50% 100%;
+    background-image: linear-gradient(rgba(233, 185, 211, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(233, 185, 211, 0.16) 1px, transparent 1px);
+    background-size: 46px 46px; -webkit-mask: radial-gradient(60% 80% at 50% 0%, #000 0%, transparent 75%); mask: radial-gradient(60% 80% at 50% 0%, #000 0%, transparent 75%);
+    animation: floor 6s linear infinite; }
+  .stage { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -4deg)) rotateY(var(--ry, -10deg)); }
+  .glow { position: absolute; left: 50%; top: 45%; width: 420px; height: 420px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 158, 200, 0.35), rgba(232, 158, 200, 0.08) 45%, transparent 70%); filter: blur(10px); animation: breathe 4.2s ease-in-out infinite; }
+  #orb { position: absolute; left: 50%; top: 45%; width: 330px; height: 330px; translate: -50% -50%; }
+  .ring { position: absolute; left: 50%; top: 45%; border-radius: 50%; transform-style: preserve-3d; }
+  .ring.one { width: 400px; height: 400px; margin: -200px 0 0 -200px; border: 1px solid rgba(241, 211, 229, 0.32); transform: rotateX(74deg); }
+  .ring.one::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 16px var(--coral); }
+  .ring.one { animation: spin-one 18s linear infinite; }
+  .ring.two { width: 470px; height: 470px; margin: -235px 0 0 -235px; border: 1px dashed rgba(241, 211, 229, 0.18); transform: rotateX(70deg) rotateY(16deg); animation: spin-two 30s linear infinite reverse; }
+  .float { position: absolute; width: 228px; padding: 12px 14px; border-radius: 16px; background: rgba(28, 20, 27, 0.92); border: 1px solid rgba(241, 211, 229, 0.14);
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.8); color: #f6eef3; font-size: 13.5px; line-height: 1.4; animation: bob 7s ease-in-out infinite; }
+  .float p { margin: 6px 0 4px; font-weight: 550; }
+  .float small { color: #a8939f; font-size: 12px; }
+  .f1 { left: -2%; top: 9%; transform: translateZ(110px) rotateY(16deg); }
+  .f2 { right: -3%; top: 19%; transform: translateZ(170px) rotateY(-18deg); animation-delay: -2.2s; }
+  .f3 { left: 2%; top: 52%; transform: translateZ(70px) rotateY(12deg); animation-delay: -4.1s; }
+  .f4 { right: -1%; top: 50%; transform: translateZ(130px) rotateY(-14deg); animation-delay: -5.6s; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 650; letter-spacing: 0.01em; }
+  .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .chip.done { color: var(--done); background: rgba(108, 199, 157, 0.12); }
+  .chip.talk { color: #e3b8d1; background: rgba(227, 184, 209, 0.12); }
+  .chip.plan { color: var(--doing); background: rgba(139, 181, 238, 0.12); }
+  .chip.meet { color: var(--coral); background: rgba(246, 164, 140, 0.12); }
+  .lang { position: absolute; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(241, 211, 229, 0.2); background: rgba(14, 10, 14, 0.6); color: #ead6e2; font-size: 13px; font-weight: 600; animation: bob 9s ease-in-out infinite; }
+  .g1 { left: 40%; top: 2%; transform: translateZ(60px); animation-delay: -1s; }
+  .g2 { left: 9%; top: 40%; transform: translateZ(200px); animation-delay: -3s; }
+  .g3 { right: 8%; top: 5%; transform: translateZ(40px); animation-delay: -6s; }
+  .live { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: min(92%, 470px); padding: 12px 16px; border-radius: 16px; background: rgba(14, 10, 14, 0.82); border: 1px solid rgba(241, 211, 229, 0.16); font-size: 14px; line-height: 1.45; }
+  .live .said { display: flex; align-items: center; gap: 9px; min-height: 21px; color: #e9d9e3; }
+  .live .said i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 0 rgba(246, 164, 140, 0.6); animation: ping 1.6s ease-out infinite; }
+  .live .wrote { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-top: 6px; color: #fff; font-weight: 600; transition: opacity 0.4s, translate 0.4s; }
+  .live .wrote.off { opacity: 0; translate: 0 4px; }
+
+  @keyframes spin-one { from { transform: rotateX(74deg) rotateZ(0deg); } to { transform: rotateX(74deg) rotateZ(360deg); } }
+  @keyframes spin-two { from { transform: rotateX(70deg) rotateY(16deg) rotateZ(0deg); } to { transform: rotateX(70deg) rotateY(16deg) rotateZ(360deg); } }
+  @keyframes bob { 50% { translate: 0 -12px; } }
+  @keyframes breathe { 50% { scale: 1.08; opacity: 0.85; } }
+  @keyframes floor { to { background-position: 0 46px; } }
+  @keyframes ping { 70%, 100% { box-shadow: 0 0 0 9px rgba(246, 164, 140, 0); } }
+
+  /* The rest of the page follows the computer's light or dark mode */
+  section.block { padding: 84px 0 0; }
+  .kicker { margin: 0 0 10px; color: var(--soft); font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+  h2 { margin: 0 0 14px; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -0.025em; }
+  h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+  .intro { max-width: 40em; color: var(--soft); font-size: 17px; margin-bottom: 30px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; perspective: 900px; }
+  .card { padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--raised); transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform 0.25s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .card:hover { box-shadow: 0 26px 50px -28px rgba(83, 63, 77, 0.45); }
+  .card p { color: var(--soft); margin: 0; }
+  .icon { width: 46px; height: 46px; margin-bottom: 18px; border-radius: 14px; display: grid; place-items: center; color: var(--plum); background: var(--tint); transform: translateZ(30px); }
+  .num { float: right; color: var(--line); font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .ready { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ready .card { display: flex; gap: 16px; align-items: flex-start; }
+  .ready .icon { margin: 0; flex: none; }
+
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  details { border: 1px solid var(--line); border-radius: 18px; background: var(--raised); }
+  details + details { margin-top: 0; }
+  summary { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 18px 20px; font-weight: 650; font-size: 17px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft); rotate: 45deg; translate: 0 -3px; transition: rotate 0.2s, translate 0.2s; flex: none; }
+  details[open] > summary::after { rotate: 225deg; translate: 0 3px; }
+  summary .os { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tint); color: var(--plum); flex: none; }
+  details > div { padding: 0 20px 14px; }
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 4px 0 12px; }
+  ol.steps > li { counter-increment: step; position: relative; padding-left: 42px; margin: 0 0 14px; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: var(--on-plum); font-size: 13px; font-weight: 700; }
+  .both { margin-top: 18px; padding: 24px 24px 10px; border-radius: 20px; border: 1px solid var(--line); }
+  .both h3 { margin-bottom: 16px; }
   .note { color: var(--soft); font-size: 14px; }
-  .problem { margin: 16px 0; }
-  .problem p { margin: 4px 0; }
-  .address { display: flex; gap: 8px; align-items: stretch; margin: 8px 0 4px; }
-  code { font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  .address code { flex: 1; min-width: 0; padding: 9px 10px; border-radius: 8px; background: var(--tint); overflow-wrap: anywhere; user-select: all; }
+
+  .band { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 28px; border-radius: 24px; color: #f6eef3;
+    background: radial-gradient(80% 140% at 100% 0%, rgba(150, 98, 134, 0.55), transparent 60%), #1a1219; }
+  .band h2 { font-size: 26px; margin: 0 0 6px; }
+  .band p { margin: 0; color: #cdb9c5; }
+  .paper { width: 64px; height: 80px; border-radius: 8px; background: linear-gradient(160deg, #fff, #efdbe7); box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.6); transform: rotate(-6deg); position: relative; }
+  .paper::before { content: ""; position: absolute; left: 12px; right: 12px; top: 16px; height: 34px; background: repeating-linear-gradient(#cdb3c3 0 3px, transparent 3px 9px); border-radius: 2px; }
+  .paper::after { content: "PDF"; position: absolute; left: 10px; bottom: 9px; padding: 1px 5px; border-radius: 4px; background: #c4553a; color: #fff; font: 700 9px/1.4 var(--sans); }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px; background: #fbe2f0; color: #1c1218; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ghost:hover { background: #fff; }
+
+  .problems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .problem { padding: 22px; border-radius: 20px; border: 1px solid var(--line); }
+  .problem h3 { font-size: 16px; }
+  .problem p { color: var(--soft); font-size: 15px; }
+  .problem.wide { grid-column: 1 / -1; }
+  .address { display: flex; gap: 8px; align-items: stretch; margin: 10px 0 0; }
+  .address code { flex: 1; min-width: 0; padding: 11px 12px; border-radius: 10px; background: var(--tint); overflow-wrap: anywhere; user-select: all; }
   .commands { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; }
-  .commands pre { flex: 1; min-width: 0; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--tint); overflow-x: auto; }
-  .commands button { min-height: 36px; }
-  details h3 { margin-top: 8px; }
-  button { font: inherit; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .commands pre { flex: 1; min-width: 0; margin: 0; padding: 14px 16px; border-radius: 12px; background: #1a1219; color: #f3e7ef; overflow-x: auto; }
+  button { font: inherit; font-size: 14px; font-weight: 650; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--soft); }
   button[hidden] { display: none; }
-  footer { margin-top: 48px; color: var(--soft); font-size: 13px; }
-  @media (max-width: 480px) { main { padding-top: 32px; } h1 { font-size: 34px; } }
+  #teams h3, #uninstall h3 { margin-top: 10px; }
+
+  footer { margin-top: 90px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Parts slide in once, when they come into view */
+  .motion .reveal { transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .motion .reveal:not(.in) { opacity: 0; translate: 0 22px; }
+
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 28px 0 40px; }
+    .get { max-width: none; }
+    .scene { height: 430px; margin-top: 6px; }
+    #orb { width: 250px; height: 250px; }
+    .glow { width: 320px; height: 320px; }
+    .ring.one { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+    .ring.two { width: 350px; height: 350px; margin: -175px 0 0 -175px; }
+    .float { width: 190px; font-size: 12.5px; padding: 10px 12px; }
+    .f4, .g3 { display: none; }
+    .cards, .problems { grid-template-columns: 1fr; }
+    .install, .ready { grid-template-columns: 1fr; }
+    .band { grid-template-columns: 1fr; text-align: left; }
+    .paper { display: none; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .top nav { display: none; }
+    .lead { font-size: 17px; }
+    .scene { height: 400px; }
+    .float { width: 158px; }
+    .f1 { left: 2%; top: 8%; transform: translateZ(40px) rotateY(12deg); }
+    .f2 { right: 2%; top: 31%; transform: translateZ(60px) rotateY(-12deg); }
+    .f3 { left: 2%; top: 55%; transform: translateZ(30px) rotateY(10deg); }
+    .g2 { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .card { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="mark" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-    </div>
-    <h1>Checkmate <span class="tag">Test version</span></h1>
-    <p class="lead">Talk about your work. Checkmate writes it down, in English, and sends your daily report.</p>
-  </header>
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#">
+        <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        Checkmate
+      </a>
+      <nav aria-label="On this page">
+        <a href="#how">How it works</a><a href="#install">Install</a><a href="#help">Help</a><a href="#remove">Uninstall</a>
+      </nav>
+    </header>
 
-  <section class="get" aria-label="Download">
-    <p id="phone" class="notice" hidden>Checkmate works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
-    <a id="get" class="button" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate.dmg">Download for Mac <span class="size">123 MB</span></a>
-    <p id="get-need" class="need">Mac with an Apple chip (M1 or newer) and macOS 14 or newer</p>
-    <div class="rule"></div>
-    <a id="other" class="other" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate-Setup.exe">Download for Windows <span>58 MB</span></a>
-    <p id="other-need" class="need">Windows 10 or 11 (64-bit) with at least 8 GB of memory</p>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i>Test version · Mac and Windows</p>
+        <h1>Talk about your work. <span class="shine">Checkmate writes it down.</span></h1>
+        <p class="lead">Speak English, Hindi, Gujarati or a mix. Checkmate keeps only your voice, writes short notes in English, and sends your daily report.</p>
+
+        <section class="get" aria-label="Download">
+          <p id="phone" class="notice" hidden>Checkmate works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
+          <a id="get" class="button" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate.dmg">Download for Mac <span class="size">123 MB</span></a>
+          <p id="get-need" class="need">Mac with an Apple chip (M1 or newer) and macOS 14 or newer</p>
+          <div class="rule"></div>
+          <a id="other" class="other" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate-Setup.exe">Download for Windows <span>58 MB</span></a>
+          <p id="other-need" class="need">Windows 10 or 11 (64-bit) with at least 8 GB of memory</p>
+          <a id="guide" class="doc" href="Checkmate-Install-Guide.pdf" download="Checkmate install guide.pdf">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            <span><b>Install guide (PDF)</b><small>Every step on paper. It can be printed, not changed.</small></span>
+          </a>
+        </section>
+      </div>
+
+      <div id="scene" class="scene" aria-hidden="true">
+        <div class="floor"></div>
+        <div id="stage" class="stage">
+          <div class="glow"></div>
+          <div class="ring two"></div>
+          <div class="ring one"></div>
+          <canvas id="orb" width="330" height="330"></canvas>
+          <div class="float f1"><span class="chip done">Completed</span><p>Finished the login page</p><small>10:42 AM</small></div>
+          <div class="float f2"><span class="chip talk">Discussion</span><p>Agreed the new layout with Priya</p><small>11:15 AM</small></div>
+          <div class="float f3"><span class="chip meet">Meeting</span><p>Client call at 4:00 PM</p><small>Alarm set</small></div>
+          <div class="float f4"><span class="chip plan">Planned</span><p>Send the invoice tomorrow</p><small>Said in Hinglish</small></div>
+          <span class="lang g1">English</span><span class="lang g2">हिन्दी</span><span class="lang g3">ગુજરાતી</span>
+        </div>
+        <div class="live">
+          <div class="said"><i></i><span id="said">kal client ko invoice bhejna hai</span></div>
+          <div id="wrote" class="wrote"><span class="chip plan">Planned</span><span>Send the invoice to the client tomorrow.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="how" class="block">
+    <p class="kicker reveal">How it works</p>
+    <h2 class="reveal">Your day, written down while you work</h2>
+    <p class="intro reveal">No typing, no forms. Checkmate sits in the menu bar, or next to the clock on Windows, and listens only for your voice.</p>
+    <div class="cards">
+      <article class="card tilt reveal">
+        <span class="num" aria-hidden="true">1</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Talk as you work</h3>
+        <p>Say what you did, what you are doing and what comes next, in English, Hindi, Gujarati or a mix. Checkmate keeps only your own voice.</p>
+      </article>
+      <article class="card tilt reveal">
+        <span class="num" aria-hidden="true">2</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
+        <h3>It writes it down</h3>
+        <p>Short notes in English: done, in progress, stuck, planned or discussed. Say “I have a meeting at 4 pm” and it adds the meeting with an alarm.</p>
+      </article>
+      <article class="card tilt reveal">
+        <span class="num" aria-hidden="true">3</span>
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+        <h3>Your report goes out</h3>
+        <p>One clear report at the end of the day, for your manager, and in your team's Teams channel if your manager set one up.</p>
+      </article>
+    </div>
   </section>
 
-  <h2>Before you start</h2>
-  <ul>
-    <li>Be on the <b>office Wi-Fi</b>. Checkmate only works there.</li>
-    <li>Have your <b>work email</b> and <b>starting password</b> ready. Your admin gives them to you.</li>
-  </ul>
-
-  <h2>How to install</h2>
-  <details id="mac-steps" open>
-    <summary>On a Mac</summary>
-    <div><ol>
-      <li>Open <b>Checkmate.dmg</b> and drag Checkmate onto the Applications folder.</li>
-      <li>Open Checkmate from Applications. The Mac says <i>“Checkmate” Not Opened</i>. This is normal: click <b>Done</b>, not Move to Bin.</li>
-      <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to Checkmate, and enter your Mac password. You only do this once.</li>
-    </ol></div>
-  </details>
-  <details id="win-steps" open>
-    <summary>On a Windows PC</summary>
-    <div><ol>
-      <li>If your browser says <i>Checkmate-Setup.exe isn't commonly downloaded</i>, keep it. In Edge: click <b>⋯</b> › <b>Keep</b> › <b>Show more</b> › <b>Keep anyway</b>. In Chrome: click <b>Keep</b>.</li>
-      <li>Double-click <b>Checkmate-Setup.exe</b>.</li>
-      <li>If Windows says <i>Windows protected your PC</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>Follow the installer, then open Checkmate.</li>
-    </ol></div>
-  </details>
-
-  <h3>Then, on both</h3>
-  <ol>
-    <li>Sign in with your work email and starting password.</li>
-    <li>Choose your own password, at least 10 characters.</li>
-    <li>Read <b>What Checkmate hears and keeps</b>, then click <b>I agree</b>.</li>
-    <li>Allow the microphone, and read the five short sentences so Checkmate learns your voice.</li>
-    <li>Choose when your report is sent, then click <b>Start using Checkmate</b>.</li>
-  </ol>
-  <p class="note">The first start downloads the speech models, once: about 1.2 GB on a Mac, about 2 GB on Windows. Stay on the Wi-Fi until it finishes.</p>
-
-  <h2>For managers: reports in Teams</h2>
-  <details id="teams">
-    <summary>Get your team's daily reports in a Teams chat or channel, free</summary>
-    <div>
-      <p>You do this once. Every report from your team is then posted there, at the time each person chose in Checkmate. You also still find them on your Team page.</p>
-      <ol>
-        <li>In Teams, go to the channel where the reports should arrive. Click <b>⋯</b> next to its name, then <b>Workflows</b>.</li>
-        <li>Choose <b>Send webhook alerts to a channel</b>. In some Teams versions it is called <b>Post to a channel when a webhook request is received</b>.</li>
-        <li>Name it, for example <b>Checkmate reports</b>, click <b>Next</b>, check the team and channel, then click <b>Add workflow</b>.</li>
-        <li>Copy the link that Teams shows.</li>
-        <li>In Checkmate, open <b>Settings › Your team › Teams link for your team</b>, paste the link and click <b>Save</b>.</li>
-      </ol>
-      <p class="note">Treat the link like a password: anyone who has it can post in that channel. To stop, save the box empty.</p>
+  <section class="block">
+    <p class="kicker reveal">Before you start</p>
+    <h2 class="reveal">Two things to have ready</h2>
+    <div class="ready">
+      <div class="card reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+        <div><h3>The office Wi-Fi</h3><p>Be on the <b>office Wi-Fi</b>. Checkmate only works there.</p></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <div><h3>Your sign-in</h3><p>Have your <b>work email</b> and <b>starting password</b> ready. Your admin gives them to you.</p></div>
+      </div>
     </div>
-  </details>
+  </section>
 
-  <h2>If something goes wrong</h2>
-  <div class="problem">
-    <p><b>“Checkmate can't reach the server right now”</b></p>
-    <p>Check that you are on the office Wi-Fi. Then, on the sign-in page, open <b>Company server</b> (click it if it is closed), delete what is in the Address box, paste this whole address, including everything after the #, and click <b>Connect</b>.</p>
-    <div class="address"><code id="backup">https://192.168.7.239:8788/#iwny4fj22wgo32rkqh3z42neovunvtgv</code><button id="copy" type="button" hidden>Copy</button></div>
-  </div>
-  <div class="problem">
-    <p><b>Forgot your password</b></p>
-    <p>On the sign-in page, click <b>Forgot password?</b>, or ask your admin for a new one.</p>
-  </div>
-  <div class="problem">
-    <p><b>No notes appear when you talk</b></p>
-    <p>Allow the microphone for Checkmate. Mac: System Settings › Privacy &amp; Security › Microphone. Windows: Settings › Privacy &amp; security › Microphone.</p>
-  </div>
-  <p>Still stuck? Ask your admin.</p>
-
-  <h2>Uninstall Checkmate</h2>
-  <details id="uninstall">
-    <summary>How to remove Checkmate from your computer</summary>
-    <div>
-      <h3>On a Mac</h3>
-      <ol>
-        <li>Open <b>System Settings › Notifications › Checkmate</b> and turn off <b>Allow notifications</b>, so no alarm rings later.</li>
-        <li>Click the Checkmate icon in the menu bar and choose <b>Quit Checkmate</b>.</li>
-        <li>Open <b>Terminal</b> (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
+  <section id="install" class="block">
+    <p class="kicker reveal">How to install</p>
+    <h2 class="reveal">Three minutes, once</h2>
+    <div class="install reveal">
+      <details id="mac-steps" open>
+        <summary><span class="os" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span>On a Mac</summary>
+        <div><ol class="steps">
+          <li>Open <b>Checkmate.dmg</b> and drag Checkmate onto the Applications folder.</li>
+          <li>Open Checkmate from Applications. The Mac says <i>“Checkmate” Not Opened</i>. This is normal: click <b>Done</b>, not Move to Bin.</li>
+          <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to Checkmate, and enter your Mac password. You only do this once.</li>
+        </ol></div>
+      </details>
+      <details id="win-steps" open>
+        <summary><span class="os" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg></span>On a Windows PC</summary>
+        <div><ol class="steps">
+          <li>If your browser says <i>Checkmate-Setup.exe isn't commonly downloaded</i>, keep it. In Edge: click <b>⋯</b> › <b>Keep</b> › <b>Show more</b> › <b>Keep anyway</b>. In Chrome: click <b>Keep</b>.</li>
+          <li>Double-click <b>Checkmate-Setup.exe</b>.</li>
+          <li>If Windows says <i>Windows protected your PC</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Follow the installer, then open Checkmate.</li>
+        </ol></div>
+      </details>
+    </div>
+    <div class="both reveal">
+      <h3>Then, on both</h3>
+      <ol class="steps">
+        <li>Sign in with your work email and starting password.</li>
+        <li>Choose your own password, at least 10 characters.</li>
+        <li>Read <b>What Checkmate hears and keeps</b>, then click <b>I agree</b>.</li>
+        <li>Allow the microphone, and read the five short sentences so Checkmate learns your voice.</li>
+        <li>Choose when your report is sent, then click <b>Start using Checkmate</b>.</li>
       </ol>
-      <div class="commands"><pre id="mac-uninstall"><code>rm -rf /Applications/Checkmate.app \
+      <p class="note">The first start downloads the speech models, once: about 1.2 GB on a Mac, about 2 GB on Windows. Stay on the Wi-Fi until it finishes.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="band reveal">
+      <div class="paper" aria-hidden="true"></div>
+      <div>
+        <h2>Prefer it on paper?</h2>
+        <p>The install guide has every step on this page, as a PDF to print or share in your team chat. It cannot be changed, so everyone follows the same steps.</p>
+      </div>
+      <a class="ghost" href="Checkmate-Install-Guide.pdf" download="Checkmate install guide.pdf">Download the guide</a>
+    </div>
+  </section>
+
+  <section id="managers" class="block">
+    <p class="kicker reveal">For managers</p>
+    <h2 class="reveal">Reports in Teams</h2>
+    <details id="teams" class="reveal">
+      <summary>Get your team's daily reports in a Teams chat or channel, free</summary>
+      <div>
+        <p>You do this once. Every report from your team is then posted there, at the time each person chose in Checkmate. You also still find them on your Team page.</p>
+        <ol class="steps">
+          <li>In Teams, go to the channel where the reports should arrive. Click <b>⋯</b> next to its name, then <b>Workflows</b>.</li>
+          <li>Choose <b>Send webhook alerts to a channel</b>. In some Teams versions it is called <b>Post to a channel when a webhook request is received</b>.</li>
+          <li>Name it, for example <b>Checkmate reports</b>, click <b>Next</b>, check the team and channel, then click <b>Add workflow</b>.</li>
+          <li>Copy the link that Teams shows.</li>
+          <li>In Checkmate, open <b>Settings › Your team › Teams link for your team</b>, paste the link and click <b>Save</b>.</li>
+        </ol>
+        <p class="note">Treat the link like a password: anyone who has it can post in that channel. To stop, save the box empty.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="help" class="block">
+    <p class="kicker reveal">If something goes wrong</p>
+    <h2 class="reveal">Quick fixes</h2>
+    <div class="problems">
+      <div class="problem wide reveal">
+        <h3>“Checkmate can't reach the server right now”</h3>
+        <p>Check that you are on the office Wi-Fi. Then, on the sign-in page, open <b>Company server</b> (click it if it is closed), delete what is in the Address box, paste this whole address, including everything after the #, and click <b>Connect</b>.</p>
+        <div class="address"><code id="backup">https://192.168.7.239:8788/#iwny4fj22wgo32rkqh3z42neovunvtgv</code><button id="copy" type="button" hidden>Copy</button></div>
+      </div>
+      <div class="problem reveal">
+        <h3>Forgot your password</h3>
+        <p>On the sign-in page, click <b>Forgot password?</b>, or ask your admin for a new one.</p>
+      </div>
+      <div class="problem reveal">
+        <h3>No notes appear when you talk</h3>
+        <p>Allow the microphone for Checkmate. Mac: System Settings › Privacy &amp; Security › Microphone. Windows: Settings › Privacy &amp; security › Microphone.</p>
+      </div>
+      <div class="problem reveal">
+        <h3>Still stuck?</h3>
+        <p>Ask your admin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="remove" class="block">
+    <p class="kicker reveal">Uninstall</p>
+    <h2 class="reveal">Remove Checkmate</h2>
+    <details id="uninstall" class="reveal">
+      <summary>How to remove Checkmate from your computer</summary>
+      <div>
+        <h3>On a Mac</h3>
+        <ol class="steps">
+          <li>Open <b>System Settings › Notifications › Checkmate</b> and turn off <b>Allow notifications</b>, so no alarm rings later.</li>
+          <li>Click the Checkmate icon in the menu bar and choose <b>Quit Checkmate</b>.</li>
+          <li>Open <b>Terminal</b> (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
+        </ol>
+        <div class="commands"><pre id="mac-uninstall"><code>rm -rf /Applications/Checkmate.app \
   ~/Library/"Application Support"/Checkmate \
   ~/Library/"Application Support"/app.checkmate.desktop \
   ~/Library/Caches/app.checkmate.desktop \
@@ -170,20 +420,22 @@ rm -f ~/Library/LaunchAgents/Checkmate.plist
 security delete-generic-password -s Checkmate -a data-key
 security delete-generic-password -s Checkmate -a refresh
 tccutil reset All app.checkmate.desktop</code></pre><button id="copy-uninstall" type="button" hidden>Copy</button></div>
-      <p class="note">This cannot be undone. It removes the app, the notes kept on this Mac, the speech models, the saved sign-in and the microphone permission. A line saying “could not be found” only means that item was already gone.</p>
-      <h3>On a Windows PC</h3>
-      <ol>
-        <li>Open <b>Settings › System › Notifications</b>, find Checkmate and turn it off.</li>
-        <li>Right-click the Checkmate icon at the right end of the taskbar and choose <b>Quit Checkmate</b>.</li>
-        <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to Checkmate, then <b>Uninstall</b>.</li>
-        <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
-      </ol>
-      <p>Then tell your admin, who turns off your account.</p>
-    </div>
-  </details>
-
-  <footer>Test version · updated 22 December 2026</footer>
+        <p class="note">This cannot be undone. It removes the app, the notes kept on this Mac, the speech models, the saved sign-in and the microphone permission. A line saying “could not be found” only means that item was already gone.</p>
+        <h3>On a Windows PC</h3>
+        <ol class="steps">
+          <li>Open <b>Settings › System › Notifications</b>, find Checkmate and turn it off.</li>
+          <li>Right-click the Checkmate icon at the right end of the taskbar and choose <b>Quit Checkmate</b>.</li>
+          <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to Checkmate, then <b>Uninstall</b>.</li>
+          <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
+        </ol>
+        <p>Then tell your admin, who turns off your account.</p>
+      </div>
+    </details>
+  </section>
 </main>
+
+<footer><div class="wrap"><span>Checkmate · Test version · updated 22 December 2026</span><a href="Checkmate-Install-Guide.pdf" download="Checkmate install guide.pdf">Install guide (PDF)</a></div></footer>
+
 <script>
   (function () {
     var nav = navigator, hints = nav.userAgentData || {};
@@ -216,6 +468,123 @@ tccutil reset All app.checkmate.desktop</code></pre><button id="copy-uninstall" 
         else { var r = document.createRange(); r.selectNodeContents(from); getSelection().removeAllRanges(); getSelection().addRange(r); }
       });
     });
+  })();
+
+  // The moving picture. Only decoration: without it, or with motion turned off, the page works the same.
+  (function () {
+    var scene = document.getElementById("scene"), stage = document.getElementById("stage"), canvas = document.getElementById("orb");
+    if (!scene || !window.requestAnimationFrame || !window.matchMedia || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // A globe of dots, spread evenly; a few are coral, like words being picked out
+    var N = 480, dots = [], turn = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = turn * i;
+      dots.push([Math.cos(a) * r, y, Math.sin(a) * r, i % 13 === 0]);
+    }
+    var size = 0, ratio = 1, spin = 0.6, aimX = 0, aimY = 0, x = 0, y0 = 0, last = 0, running = false, seen = true, began = performance.now();
+    function fit() {
+      var w = canvas.clientWidth;
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      if (w && Math.round(w * ratio) !== canvas.width) { canvas.width = canvas.height = Math.round(w * ratio); }
+      size = canvas.width;
+    }
+    function talking(t) { var c = t % 4.2; return c < 2.8 ? Math.sin(Math.PI * c / 2.8) : 0; } // talks, then rests
+    function draw(now) {
+      fit();
+      if (!size) return;
+      var t = (now - began) / 1000, R = size * 0.33, c = size / 2, talk = still.matches ? 0.35 : talking(t);
+      var tilt = -0.34 + y0 * 0.2, cs = Math.cos(spin), sn = Math.sin(spin), ct = Math.cos(tilt), st = Math.sin(tilt);
+      ctx.clearRect(0, 0, size, size);
+      for (var i = 0; i < N; i++) {
+        var p = dots[i], k = 1 + 0.08 * talk * Math.sin(p[1] * 9 + t * 7) * Math.cos(p[0] * 3 - t * 2);
+        var px = p[0] * k, py = p[1] * k, pz = p[2] * k;
+        var x1 = px * cs + pz * sn, z1 = -px * sn + pz * cs;
+        var y2 = py * ct - z1 * st, z2 = py * st + z1 * ct;
+        var s = 4 / (4 - z2), near = (z2 + 1) / 2;
+        ctx.globalAlpha = 0.12 + near * 0.88;
+        ctx.fillStyle = p[3] ? "#f6a48c" : near > 0.55 ? "#f6dcea" : "#b98aa9";
+        ctx.beginPath();
+        ctx.arc(c + x1 * R * s, c + y2 * R * s, (p[3] ? 2.4 : 1.5) * ratio * s * (0.55 + near * 0.6), 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    function frame(now) {
+      if (!seen || document.hidden || still.matches) { running = false; return; }
+      var dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      spin += dt * 0.32;
+      x += (aimX - x) * 0.05; y0 += (aimY - y0) * 0.05;
+      stage.style.setProperty("--ry", (x * 12 - 10 + Math.sin(now / 2600) * 5).toFixed(2) + "deg");
+      stage.style.setProperty("--rx", (-4 - y0 * 8).toFixed(2) + "deg");
+      draw(now);
+      requestAnimationFrame(frame);
+    }
+    function go() { if (!running && seen && !document.hidden && !still.matches) { running = true; last = 0; requestAnimationFrame(frame); } }
+
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("pointermove", function (e) {
+      var b = scene.getBoundingClientRect();
+      aimX = Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width - 0.5) * 2));
+      aimY = Math.max(-1, Math.min(1, ((e.clientY - b.top) / b.height - 0.5) * 2));
+    });
+    hero.addEventListener("pointerleave", function () { aimX = aimY = 0; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (seenNow) { seen = seenNow[0].isIntersecting; go(); }).observe(scene);
+    document.addEventListener("visibilitychange", go);
+    window.addEventListener("resize", function () { draw(performance.now()); });
+    if (still.addEventListener) still.addEventListener("change", function () { draw(performance.now()); go(); });
+    draw(performance.now());
+    go();
+
+    // Live words, the way Checkmate shows them: what was said, then the English note
+    var said = document.getElementById("said"), wrote = document.getElementById("wrote");
+    var lines = [
+      ["kal client ko invoice bhejna hai", "plan", "Planned", "Send the invoice to the client tomorrow."],
+      ["रवि से लॉगिन बग के बारे में बात की", "talk", "Discussion", "Talked with Ravi about the login bug."],
+      ["login page નુ કામ પૂરુ થઈ ગયુ", "done", "Completed", "Completed the login page."],
+      ["Priya ke saath design discuss kar rahe hain", "talk", "Discussion", "Discussing the design with Priya."]
+    ], n = 1;
+    function next() {
+      if (still.matches) return;
+      var line = lines[n++ % lines.length], words = line[0].split(" "), w = 0;
+      wrote.classList.add("off");
+      (function more() {
+        said.textContent = words.slice(0, ++w).join(" ");
+        if (w < words.length) return setTimeout(more, 170);
+        setTimeout(function () {
+          wrote.innerHTML = '<span class="chip ' + line[1] + '">' + line[2] + "</span><span></span>";
+          wrote.lastChild.textContent = line[3];
+          wrote.classList.remove("off");
+          setTimeout(next, 2800);
+        }, 500);
+      })();
+    }
+    setTimeout(next, 3200);
+
+    // Cards lean toward the pointer
+    if (window.matchMedia("(hover: hover)").matches) {
+      Array.prototype.forEach.call(document.querySelectorAll(".tilt"), function (el) {
+        el.addEventListener("pointermove", function (e) {
+          if (still.matches) return;
+          var b = el.getBoundingClientRect();
+          el.style.setProperty("--tx", (((e.clientY - b.top) / b.height - 0.5) * -8).toFixed(2) + "deg");
+          el.style.setProperty("--ty", (((e.clientX - b.left) / b.width - 0.5) * 10).toFixed(2) + "deg");
+        });
+        el.addEventListener("pointerleave", function () { el.style.removeProperty("--tx"); el.style.removeProperty("--ty"); });
+      });
+    }
+
+    // Parts slide in once, as they come into view
+    if ("IntersectionObserver" in window && !still.matches) {
+      document.documentElement.classList.add("motion");
+      var shown = new IntersectionObserver(function (all) {
+        all.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); shown.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -6% 0px" });
+      Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { shown.observe(el); });
+    }
   })();
 </script>
 </body>
