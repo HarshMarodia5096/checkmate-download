@@ -131,6 +131,7 @@
   .ready { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .ready .card { display: flex; gap: 16px; align-items: flex-start; }
   .ready .icon { margin: 0; flex: none; }
+  .ready .wide { grid-column: 1 / -1; }
 
   .install { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
   details { border: 1px solid var(--line); border-radius: 18px; background: var(--raised); }
@@ -217,7 +218,7 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="#">
-        <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="mark" aria-hidden="true" style="background:linear-gradient(145deg,#4c3847,#a84e36);"><svg width="20" height="20" viewBox="0 0 36 36" fill="none"><path d="M8 18c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><rect x="6.2" y="17" width="5.2" height="9.8" rx="2.6" fill="currentColor"/><rect x="24.6" y="17" width="5.2" height="9.8" rx="2.6" fill="currentColor"/><path d="M18 24.2v4.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
         Checkmate
       </a>
       <nav aria-label="On this page">
@@ -233,10 +234,10 @@
 
         <section class="get" aria-label="Download">
           <p id="phone" class="notice" hidden>Checkmate works on a Mac or Windows computer, not on phones or tablets. Open this page on your computer.</p>
-          <a id="get" class="button" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate.dmg">Download for Mac <span class="size">123 MB</span></a>
+          <a id="get" class="button" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate.dmg">Download for Mac <span class="size">125 MB</span></a>
           <p id="get-need" class="need">Mac with an Apple chip (M1 or newer) and macOS 14 or newer</p>
           <div class="rule"></div>
-          <a id="other" class="other" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate-Setup.exe">Download for Windows <span>58 MB</span></a>
+          <a id="other" class="other" href="https://github.com/HarshMarodia5096/checkmate-download/releases/download/testers/Checkmate-Setup.exe">Download for Windows <span>59 MB</span></a>
           <p id="other-need" class="need">Windows 10 or 11 (64-bit) with at least 8 GB of memory</p>
           <a id="guide" class="doc" href="Checkmate-Install-Guide.pdf" download="Checkmate install guide.pdf">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
@@ -296,7 +297,7 @@
 
   <section class="block">
     <p class="kicker reveal">Before you start</p>
-    <h2 class="reveal">Two things to have ready</h2>
+    <h2 class="reveal">Three things to know</h2>
     <div class="ready">
       <div class="card reveal">
         <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
@@ -305,6 +306,10 @@
       <div class="card reveal">
         <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
         <div><h3>Your sign-in</h3><p>Have your <b>work email</b> and <b>starting password</b> ready. Your admin gives them to you.</p></div>
+      </div>
+      <div class="card wide reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+        <div><h3>Breaks and closing Checkmate</h3><p>Checkmate listens whenever your computer is on. Pauses of up to 15 minutes need no approval, up to an hour a day. Longer pauses, closing Checkmate and logging out need your manager’s OK. If Checkmate is closed without it, it starts again.</p></div>
       </div>
     </div>
   </section>
@@ -341,6 +346,7 @@
         <li>Choose when your report is sent, then click <b>Start using Checkmate</b>.</li>
       </ol>
       <p class="note">The first start downloads the speech models, once: about 1.2 GB on a Mac, about 2 GB on Windows. Stay on the Wi-Fi until it finishes.</p>
+      <p class="note">From this version on, Checkmate updates itself. Install it by hand once.</p>
     </div>
   </section>
 
@@ -381,7 +387,7 @@
       <div class="problem wide reveal">
         <h3>“Checkmate can't reach the server right now”</h3>
         <p>Check that you are on the office Wi-Fi. Then, on the sign-in page, open <b>Company server</b> (click it if it is closed), delete what is in the Address box, paste this whole address, including everything after the #, and click <b>Connect</b>.</p>
-        <div class="address"><code id="backup">https://192.168.7.239:8788/#iwny4fj22wgo32rkqh3z42neovunvtgv</code><button id="copy" type="button" hidden>Copy</button></div>
+        <div class="address"><code id="backup">https://192.168.7.230:8788/#iwny4fj22wgo32rkqh3z42neovunvtgv</code><button id="copy" type="button" hidden>Copy</button></div>
       </div>
       <div class="problem reveal">
         <h3>Forgot your password</h3>
@@ -407,10 +413,12 @@
         <h3>On a Mac</h3>
         <ol class="steps">
           <li>Open <b>System Settings › Notifications › Checkmate</b> and turn off <b>Allow notifications</b>, so no alarm rings later.</li>
-          <li>Click the Checkmate icon in the menu bar and choose <b>Quit Checkmate</b>.</li>
+          <li>Click the Checkmate icon in the menu bar and choose <b>Quit Checkmate</b>. If it asks your manager, wait for their OK.</li>
           <li>Open <b>Terminal</b> (press ⌘ Space, type Terminal, press Return), paste these lines and press Return:</li>
         </ol>
-        <div class="commands"><pre id="mac-uninstall"><code>rm -rf /Applications/Checkmate.app \
+        <div class="commands"><pre id="mac-uninstall"><code>launchctl bootout gui/$(id -u)/app.checkmate.keeper 2&gt;/dev/null
+rm -f ~/Library/LaunchAgents/app.checkmate.keeper.plist
+rm -rf /Applications/Checkmate.app \
   ~/Library/"Application Support"/Checkmate \
   ~/Library/"Application Support"/app.checkmate.desktop \
   ~/Library/Caches/app.checkmate.desktop \
@@ -424,7 +432,7 @@ tccutil reset All app.checkmate.desktop</code></pre><button id="copy-uninstall" 
         <h3>On a Windows PC</h3>
         <ol class="steps">
           <li>Open <b>Settings › System › Notifications</b>, find Checkmate and turn it off.</li>
-          <li>Right-click the Checkmate icon at the right end of the taskbar and choose <b>Quit Checkmate</b>.</li>
+          <li>Right-click the Checkmate icon at the right end of the taskbar and choose <b>Quit Checkmate</b>. If it asks your manager, wait for their OK.</li>
           <li>Open <b>Settings › Apps › Installed apps</b>, click <b>⋯</b> next to Checkmate, then <b>Uninstall</b>.</li>
           <li>Tick <b>Delete the application data</b>, then click <b>Uninstall</b>.</li>
         </ol>
@@ -434,7 +442,7 @@ tccutil reset All app.checkmate.desktop</code></pre><button id="copy-uninstall" 
   </section>
 </main>
 
-<footer><div class="wrap"><span>Checkmate · Test version · updated 22 December 2026</span><a href="Checkmate-Install-Guide.pdf" download="Checkmate install guide.pdf">Install guide (PDF)</a></div></footer>
+<footer><div class="wrap"><span>Checkmate · Test version · updated 24 December 2026</span><a href="Checkmate-Install-Guide.pdf" download="Checkmate install guide.pdf">Install guide (PDF)</a></div></footer>
 
 <script>
   (function () {
